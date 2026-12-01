@@ -16,6 +16,16 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async rewrites() {
+    const backend =
+      process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:3001";
+    return [
+      {
+        source: "/api/:path*",
+        destination: `${backend}/:path*`,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

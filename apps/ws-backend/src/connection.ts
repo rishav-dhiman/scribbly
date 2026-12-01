@@ -11,9 +11,14 @@ import type { User } from "./types.js";
 // Runs once per handshake: authenticates the cookie JWT, registers the
 // connection in the pool, then hands the socket to the message handler.
 export async function handleConnection(ws: WebSocket, request: IncomingMessage) {
-  // Cookie is the only token source: browsers attach it to the WS handshake automatically
-  // (cookies are host-scoped, not port-scoped). No ?token= in the URL - query strings leak into logs and proxies.
-  const token = getCookieToken(request.headers.cookie) ?? "";
+  // Prefer the httpOnly cookie, but fall back to a short-lived ?token= query param
+  // when the frontend proxies REST through Next.js rewrites (same-origin) and
+  // connects WebSockets directly to the backend host.
+  const queryToken = new URL(
+    request.url ?? "",
+    "http://localhost",
+  ).searchParams.get("token");
+  const token = getCookieToken(request.headers.cookie) ?? queryToken ?? "";
 
   if (!token) {
     ws.close(1008, "Policy Violation: Missing Token");

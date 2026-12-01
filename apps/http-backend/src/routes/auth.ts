@@ -148,3 +148,12 @@ authRouter.post("/logout", (_req: Request, res: Response) => {
   res.clearCookie("token", CLEAR_COOKIE_OPTIONS);
   res.json({ message: "Signed out successfully" });
 });
+
+// Short-lived token for the WebSocket handshake. Needed when the frontend
+// proxies REST through /api (same-origin) while WS connects directly to Render.
+authRouter.get("/ws-token", authMiddleware, (_req: Request, res: Response) => {
+  const token = jwt.sign({ userId: res.locals.userId }, SECRET, {
+    expiresIn: "60s",
+  });
+  res.json({ token });
+});
