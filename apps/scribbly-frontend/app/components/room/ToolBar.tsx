@@ -102,10 +102,10 @@ export function ToolBar({
 }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: -14, x: "-50%" }}
-      animate={{ opacity: 1, y: 0, x: "-50%" }}
+      initial={{ opacity: 0, y: -14 }}
+      animate={{ opacity: 1, y: 0 }}
       transition={{ type: "spring", stiffness: 280, damping: 22 }}
-      className="absolute top-3 left-1/2 z-10 flex max-w-[calc(100vw-1rem)] items-center gap-0.5 overflow-x-auto rounded-2xl border border-[#26234f]/15 bg-[#fffdf6]/95 p-1 shadow-[0_12px_30px_-12px_rgba(38,35,79,0.45)] backdrop-blur dark:border-white/10 dark:bg-[#101013]/95 dark:shadow-[0_12px_30px_-12px_rgba(0,0,0,0.9)]"
+      className="absolute top-16 left-3 z-10 flex max-h-[calc(100dvh-5rem)] flex-col items-center gap-0.5 overflow-y-auto rounded-2xl border border-[#26234f]/15 bg-[#fffdf6]/95 p-1 shadow-[0_12px_30px_-12px_rgba(38,35,79,0.45)] backdrop-blur sm:top-3 sm:left-1/2 sm:max-h-none sm:max-w-[calc(100vw-1rem)] sm:-translate-x-1/2 sm:flex-row sm:overflow-x-auto sm:overflow-y-visible dark:border-white/10 dark:bg-[#101013]/95 dark:shadow-[0_12px_30px_-12px_rgba(0,0,0,0.9)]"
     >
       {TOOLS.map((t) => (
         <button

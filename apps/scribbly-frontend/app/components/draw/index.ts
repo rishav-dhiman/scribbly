@@ -804,9 +804,10 @@ export function initDraw(
   const resizeObserver = new ResizeObserver(resize);
   resizeObserver.observe(canvas);
 
-  canvas.addEventListener("mousedown", onDown);
-  canvas.addEventListener("mouseup", onUp);
-  canvas.addEventListener("mousemove", onMove);
+  canvas.addEventListener("pointerdown", onDown);
+  canvas.addEventListener("pointerup", onUp);
+  canvas.addEventListener("pointercancel", onUp);
+  canvas.addEventListener("pointermove", onMove);
   canvas.addEventListener("dblclick", onDoubleClick);
   // passive:false lets preventDefault work; React's onWheel cannot stop the
   // page from scroll-zooming out from under the board.
@@ -930,9 +931,10 @@ export function initDraw(
       onCamera?.(camera);
     },
     cleanup() {
-      canvas.removeEventListener("mousedown", onDown);
-      canvas.removeEventListener("mouseup", onUp);
-      canvas.removeEventListener("mousemove", onMove);
+      canvas.removeEventListener("pointerdown", onDown);
+      canvas.removeEventListener("pointerup", onUp);
+      canvas.removeEventListener("pointercancel", onUp);
+      canvas.removeEventListener("pointermove", onMove);
       canvas.removeEventListener("dblclick", onDoubleClick);
       canvas.removeEventListener("wheel", onWheel);
       resizeObserver.disconnect();
