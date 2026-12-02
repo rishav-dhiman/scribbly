@@ -8,7 +8,7 @@ export default function BoardPage({ params }: { params: Promise<{ slug: string }
   // Suspense boundary: awaiting params needs a streaming placeholder,
   // same pattern as the legacy canvas route
   return (
-    <Suspense fallback={<div className="h-screen bg-[#f6f1e4]" />}>
+    <Suspense fallback={<div className="h-dvh bg-[#f6f1e4]" />}>
       <BoardLoader params={params} />
     </Suspense>
   );

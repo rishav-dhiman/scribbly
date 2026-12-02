@@ -381,7 +381,7 @@ export function Canvas({ roomId, slug }: { roomId: string; slug?: string }) {
 
   return (
     <div
-      className={`flex h-screen w-full flex-col bg-[#f6f1e4] text-[#26234f] dark:bg-[#0c0c0e] dark:text-zinc-200 ${
+      className={`flex h-dvh w-full flex-col bg-[#f6f1e4] text-[#26234f] dark:bg-[#0c0c0e] dark:text-zinc-200 ${
         theme === "dark" ? "theme-dark" : "theme-light"
       }`}
     >

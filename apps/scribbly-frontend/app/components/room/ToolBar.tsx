@@ -105,7 +105,7 @@ export function ToolBar({
       initial={{ opacity: 0, y: -14, x: "-50%" }}
       animate={{ opacity: 1, y: 0, x: "-50%" }}
       transition={{ type: "spring", stiffness: 280, damping: 22 }}
-      className="absolute top-3 left-1/2 z-10 flex items-center gap-0.5 rounded-2xl border border-[#26234f]/15 bg-[#fffdf6]/95 p-1 shadow-[0_12px_30px_-12px_rgba(38,35,79,0.45)] backdrop-blur dark:border-white/10 dark:bg-[#101013]/95 dark:shadow-[0_12px_30px_-12px_rgba(0,0,0,0.9)]"
+      className="absolute top-3 left-1/2 z-10 flex max-w-[calc(100vw-1rem)] items-center gap-0.5 overflow-x-auto rounded-2xl border border-[#26234f]/15 bg-[#fffdf6]/95 p-1 shadow-[0_12px_30px_-12px_rgba(38,35,79,0.45)] backdrop-blur dark:border-white/10 dark:bg-[#101013]/95 dark:shadow-[0_12px_30px_-12px_rgba(0,0,0,0.9)]"
     >
       {TOOLS.map((t) => (
         <button
@@ -114,7 +114,7 @@ export function ToolBar({
           title={`${t.label} (${t.key})`}
           aria-pressed={tool === t.id}
           onClick={() => onSelect(t.id)}
-          className={`flex h-10 w-10 items-center justify-center rounded-xl transition-all active:scale-90 ${
+          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-all active:scale-90 ${
             tool === t.id
               ? "bg-[#6965db] text-white shadow-[2px_2px_0_0_#26234f] dark:shadow-[2px_2px_0_0_#000]"
               : "text-[#26234f]/55 hover:bg-[#26234f]/5 hover:text-[#26234f] dark:text-zinc-400 dark:hover:bg-white/5 dark:hover:text-zinc-100"
