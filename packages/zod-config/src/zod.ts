@@ -46,7 +46,7 @@ export const WsChatSchema = z.object({
 export const WsDrawSchema = z.object({
   type: z.literal("draw"),
   roomId: z.coerce.number().int().positive(),
-  message: z.string().min(1).max(4000), // rect/circle payloads are tiny; headroom for future freehand paths
+  message: z.string().min(1).max(50000), // freehand paths can have many points
 });
 
 // Client deletes a canvas shape: the SAME shape JSON it once drew comes back
@@ -54,7 +54,7 @@ export const WsDrawSchema = z.object({
 export const WsEraseSchema = z.object({
   type: z.literal("erase"),
   roomId: z.coerce.number().int().positive(),
-  message: z.string().min(1).max(4000),
+  message: z.string().min(1).max(50000),
 });
 
 // Live cursor position in WORLD coordinates. Ephemeral by design: never

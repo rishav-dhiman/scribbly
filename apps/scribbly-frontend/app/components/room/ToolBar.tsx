@@ -123,7 +123,7 @@ export function ToolBar({
           <svg
             viewBox="0 0 24 24"
             aria-hidden="true"
-            className="h-[18px] w-[18px]"
+            className="h-4.5 w-4.5"
             fill="none"
             stroke="currentColor"
             strokeWidth="1.8"
