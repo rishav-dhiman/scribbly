@@ -138,7 +138,7 @@ export function ToolBar({
       {/* Line style applies to the NEXT shape you draw; each shape keeps
           the style it was authored with, so the whole room stays consistent.
           While the note tool is active this row becomes paper swatches. */}
-      <span aria-hidden="true" className="mx-1 h-6 w-px bg-[#26234f]/15 dark:bg-white/15" />
+      <span aria-hidden="true" className="my-1 h-px w-6 shrink-0 bg-[#26234f]/15 sm:mx-1 sm:my-0 sm:h-6 sm:w-px dark:bg-white/15" />
       {tool === "note"
         ? NOTE_COLORS.map((c) => (
             <button

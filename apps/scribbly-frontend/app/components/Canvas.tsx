@@ -472,7 +472,7 @@ export function Canvas({ roomId, slug }: { roomId: string; slug?: string }) {
         />
 
         <div className="pointer-events-none absolute bottom-5 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center">
-          <p className="font-hand text-2xl font-semibold text-[#26234f]/60 dark:text-zinc-500">
+          <p className="text-center font-hand text-xl font-semibold whitespace-nowrap text-[#26234f]/60 sm:text-2xl dark:text-zinc-500">
             pick a tool &amp; start drawing!
           </p>
           <ArrowDoodle ink className="mt-1 w-10 rotate-180 text-[#6965db]/70 dark:text-[#b9b5ff]/60" />
@@ -540,7 +540,7 @@ export function Canvas({ roomId, slug }: { roomId: string; slug?: string }) {
           />
         )}
 
-        <div className="pointer-events-none absolute inset-0 z-[5] overflow-hidden">
+        <div className="pointer-events-none absolute inset-0 z-5 overflow-hidden">
           {Object.entries(cursors).map(([userId, cursor]) => (
             <div
               key={userId}
