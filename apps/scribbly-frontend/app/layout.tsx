@@ -13,12 +13,12 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL || "https://scribbly-board.vercel.app"
   ),
-  title: "Scribbly — sketch together",
+  title: "Scribbly — Real-Time Collaborative Whiteboard & Sketching",
   description:
     "A hand-drawn whiteboard for diagrams, wireframes and architecture chats — shared live in a room.",
   openGraph: {
     siteName: "Scribbly",
-    title: "Scribbly — sketch together",
+    title: "Scribbly — Real-Time Collaborative Whiteboard & Sketching",
     description:
       "A hand-drawn whiteboard for diagrams, wireframes and architecture chats — shared live in a room.",
     type: "website",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Scribbly — sketch together",
+    title: "Scribbly — Real-Time Collaborative Whiteboard & Sketching",
     description:
       "A hand-drawn whiteboard for diagrams, wireframes and architecture chats — shared live in a room.",
     images: ["/og.webp"],
