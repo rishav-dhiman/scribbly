@@ -11,16 +11,16 @@ const caveat = Caveat({
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://scribbly-board.vercel.app"
+    process.env.NEXT_PUBLIC_SITE_URL || "https://scribbly-board.vercel.app",
   ),
-  title: "Scribbly — Real-Time Collaborative Whiteboard & Sketching",
+  title: "Scribbly — Collaborative Whiteboard & Live Sketching",
   description:
-    "A hand-drawn whiteboard for diagrams, wireframes and architecture chats — shared live in a room.",
+    "A hand-drawn collaborative whiteboard for diagrams, wireframes, and architecture chats—shared live in a room.",
   openGraph: {
     siteName: "Scribbly",
-    title: "Scribbly — Real-Time Collaborative Whiteboard & Sketching",
+    title: "Scribbly — Collaborative Whiteboard & Live Sketching",
     description:
-      "A hand-drawn whiteboard for diagrams, wireframes and architecture chats — shared live in a room.",
+      "A hand-drawn collaborative whiteboard for diagrams, wireframes, and architecture chats—shared live in a room.",
     type: "website",
     images: [
       {
@@ -33,9 +33,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Scribbly — Real-Time Collaborative Whiteboard & Sketching",
+    title: "Scribbly — Collaborative Whiteboard & Live Sketching",
     description:
-      "A hand-drawn whiteboard for diagrams, wireframes and architecture chats — shared live in a room.",
+      "A hand-drawn collaborative whiteboard for diagrams, wireframes, and architecture chats—shared live in a room.",
     images: ["/og.webp"],
   },
 };
