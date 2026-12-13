@@ -11,7 +11,7 @@ const caveat = Caveat({
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://scribbly.imrishav.in"
+    process.env.NEXT_PUBLIC_SITE_URL || "https://scribbly-board.vercel.app"
   ),
   title: "Scribbly — sketch together",
   description:
