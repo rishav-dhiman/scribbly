@@ -10,9 +10,34 @@ const caveat = Caveat({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL || "https://scribbly.imrishav.in"
+  ),
   title: "Scribbly — sketch together",
   description:
     "A hand-drawn whiteboard for diagrams, wireframes and architecture chats — shared live in a room.",
+  openGraph: {
+    siteName: "Scribbly",
+    title: "Scribbly — sketch together",
+    description:
+      "A hand-drawn whiteboard for diagrams, wireframes and architecture chats — shared live in a room.",
+    type: "website",
+    images: [
+      {
+        url: "/og.webp",
+        width: 1200,
+        height: 630,
+        alt: "Scribbly — Real-Time Collaborative Whiteboard",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Scribbly — sketch together",
+    description:
+      "A hand-drawn whiteboard for diagrams, wireframes and architecture chats — shared live in a room.",
+    images: ["/og.webp"],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
